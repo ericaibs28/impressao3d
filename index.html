@@ -48,6 +48,13 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12
 @keyframes slide{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
 .head{animation:slide 3.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.layer,.head{animation:none}html{scroll-behavior:auto}}
+/* público */
+.aud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.aud a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;border-top:4px solid var(--k)}
+.aud a:hover{border-color:var(--k)}
+.aud b{font:700 16px Unbounded,sans-serif;line-height:1.2}.aud span{color:var(--mute);font-size:15px}
+@media(max-width:1000px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.aud{grid-template-columns:minmax(0,1fr)}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
 .step{border-top:3px solid var(--acc);padding-top:18px}
@@ -105,15 +112,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="20" width="22" height="5" rx="2" fill="#ff5a2e"/><rect x="6" y="13" width="18" height="5" rx="2" fill="#0f7c80"/><rect x="8" y="6" width="14" height="5" rx="2" fill="#f2b632"/></svg>Camada 3D</a>
-  <div class="links"><a href="#como">Como funciona</a><a href="#pecas">Peças</a><a href="#cores">Cores e materiais</a><a href="#orcamento">Orçamento</a><a href="#duvidas">Dúvidas</a></div>
+  <div class="links"><a href="#publico">Para quem</a><a href="#como">Como funciona</a><a href="#pecas">Peças</a><a href="#cores">Cores e materiais</a><a href="#orcamento">Orçamento</a><a href="#duvidas">Dúvidas</a></div>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
   <div>
     <h1>Da ideia à peça na sua mão, <span>camada por camada</span>.</h1>
-    <p class="lead">Imprimimos em 3D objetos úteis para a casa, presentes personalizados e peças sob medida para o seu negócio. Você escolhe o modelo, a cor e o tamanho — a gente cuida do resto.</p>
+    <p class="lead">Decoração, lembranças para casamentos, chás de bebê e formaturas, brindes para empresas, medalhas e troféus para campeonatos, peças de reposição e protótipos. Você escolhe o modelo, a cor e o tamanho — a gente cuida do resto.</p>
     <div class="cta"><a class="btn pri" href="#orcamento">Pedir orçamento</a><a class="btn sec" href="#pecas">Ver peças</a></div>
-    <div class="facts"><div><b>12</b>cores de filamento</div><div><b>3</b>materiais</div><div><b>Brasil</b>envio para todo o país</div></div>
+    <div class="facts"><div><b>1 a 1.000</b>peças por pedido</div><div><b>12</b>cores de filamento</div><div><b>Brasil</b>envio para todo o país</div></div>
   </div>
   <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Impressora 3D depositando camadas coloridas de um vaso, com peças prontas ao lado">
     <defs>
@@ -138,6 +145,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </svg>
 </div></header>
 
+<section class="band" id="publico" style="padding-top:0"><div class="wrap">
+  <h2>Para quem imprimimos</h2>
+  <div class="aud" id="aud"></div>
+</div></section>
+
 <section class="band dark" id="como"><div class="wrap">
   <h2>Como funciona</h2>
   <p class="lead" style="margin-top:12px">Um processo simples, com você acompanhando cada etapa pelo WhatsApp.</p>
@@ -150,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div></section>
 
 <section class="band" id="pecas"><div class="wrap">
-  <div class="sechead"><div><h2>Peças que saem da impressora</h2><p class="lead" style="margin-top:10px">Todas podem ser feitas na cor que você quiser.</p></div>
+  <div class="sechead"><div><h2>Peças que saem da impressora</h2><p class="lead" style="margin-top:10px">Todas podem ser feitas na cor que você quiser, com nome, data ou logo.</p></div>
   <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div></div>
   <div class="grid" id="grid"></div>
   <p class="note">Catálogo e preços de exemplo — substitua pelos seus produtos e valores.</p>
@@ -185,7 +197,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <form id="f" novalidate>
     <label>Seu nome<input id="nome" required autocomplete="name"></label>
     <label>Cidade<input id="cidade" autocomplete="address-level2"></label>
-    <label>Tipo de peça<select id="tipo"><option>Peça do catálogo</option><option>Peça sob medida</option><option>Presente personalizado</option><option>Brindes para empresa</option><option>Peça de reposição</option></select></label>
+    <label>O que você precisa<select id="tipo"><option>Decoração</option><option>Lembrancinha de casamento</option><option>Lembrancinha de chá de bebê / nascimento</option><option>Lembrancinha de formatura</option><option>Brindes para empresa</option><option>Medalhas ou troféus</option><option>Peça de reposição</option><option>Protótipo / desenvolvimento de produto</option><option>Outra peça sob medida</option></select></label>
+    <label>Data do evento ou prazo<input id="data" placeholder="Ex.: 15/03, ou sem pressa"></label>
+    <label>Nome da empresa ou evento<input id="evento" placeholder="Opcional"></label>
     <label>Quantidade<input id="qtd" type="number" min="1" value="1" inputmode="numeric"></label>
     <label>Cor preferida<select id="corsel"></select></label>
     <label>Material<select id="mat"><option>Tanto faz, me indiquem</option><option>PLA</option><option>PETG</option><option>TPU</option></select></label>
@@ -201,7 +215,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <details open><summary>Quanto tempo leva para ficar pronto?</summary><p>Peças do catálogo costumam sair em poucos dias úteis. Peças sob medida dependem da modelagem e do tamanho; o prazo vem junto com o orçamento.</p></details>
     <details><summary>Vocês imprimem um arquivo que eu já tenho?</summary><p>Sim. Aceitamos arquivos STL, OBJ e 3MF. Se você não tem o arquivo, modelamos a partir de foto, desenho ou medidas.</p></details>
     <details><summary>As peças são resistentes?</summary><p>Depende do material e do uso. Indicamos o filamento certo para cada caso — PETG para umidade e calor moderado, TPU para peças flexíveis, PLA para decoração e organização.</p></details>
-    <details><summary>Dá para fazer em grande quantidade?</summary><p>Sim, fazemos pequenos lotes para brindes, eventos e lojas. Quanto maior a quantidade, menor o valor por unidade.</p></details>
+    <details><summary>Dá para fazer em grande quantidade?</summary><p>Sim, fazemos lotes para brindes corporativos, lembrancinhas de festas, medalhas de campeonatos e lojas. Quanto maior a quantidade, menor o valor por unidade.</p></details>
+    <details><summary>Com quanta antecedência devo pedir lembrancinhas ou medalhas?</summary><p>Para casamentos, chás de bebê, formaturas e campeonatos, o ideal é pedir com algumas semanas de antecedência, principalmente em lotes grandes. Informe a data do evento no orçamento que planejamos a produção.</p></details>
+    <details><summary>Vocês fazem protótipos para empresas?</summary><p>Sim. Imprimimos protótipos para testar forma, encaixe e tamanho antes da produção em série, a partir do seu arquivo 3D ou de desenhos e medidas. Ajustamos e reimprimimos quantas versões forem necessárias.</p></details>
+    <details><summary>Dá para colocar logo, nome ou data?</summary><p>Sim. Gravamos em relevo nomes, datas, frases e logomarcas — ideal para brindes de empresa, lembrancinhas e medalhas.</p></details>
     <details><summary>Como é feito o envio?</summary><p>Enviamos para todo o Brasil pelos Correios ou transportadora, com rastreio. Na região, também dá para combinar retirada.</p></details>
   </div>
 </div></section>
@@ -220,18 +237,37 @@ const shapes={
  chave:c=>`<circle cx="38" cy="30" r="12" fill="none" stroke="#9aa1a8" stroke-width="4"/><rect x="34" y="40" width="40" height="44" rx="10" fill="${c}"/><path d="M44 56h20M44 66h14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`,
  tec:c=>`<circle cx="50" cy="50" r="30" fill="${c}"/><circle cx="50" cy="50" r="10" fill="var(--card)"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="45" y="12" width="10" height="12" rx="2" fill="${c}" transform="rotate(${a} 50 50)"/>`).join('')}`,
  sup:c=>`<path d="M14 86h72v6H14z" fill="${c}"/><path d="M20 86 L60 20h14L36 86z" fill="${c}"/><rect x="58" y="16" width="26" height="40" rx="4" fill="#3a4047"/><rect x="61" y="20" width="20" height="32" rx="2" fill="#7fb4dd"/>`,
- vasinho:c=>`<path d="M26 50h48l-6 40H32z" fill="${c}"/><path d="M50 50c-4-14-16-20-22-18 2 10 10 16 22 18zM50 50c4-16 16-24 24-22-2 12-12 20-24 22z" fill="#5f9a5a"/><path d="M50 50V30" stroke="#5f9a5a" stroke-width="3"/>`
+ vasinho:c=>`<path d="M26 50h48l-6 40H32z" fill="${c}"/><path d="M50 50c-4-14-16-20-22-18 2 10 10 16 22 18zM50 50c4-16 16-24 24-22-2 12-12 20-24 22z" fill="#5f9a5a"/><path d="M50 50V30" stroke="#5f9a5a" stroke-width="3"/>`,
+ medal:c=>`<path d="M34 6h12l8 30h-12zM66 6H54l-8 30h12z" fill="#0f7c80"/><path d="M46 6h8l-4 18z" fill="#ff5a2e"/><circle cx="50" cy="64" r="26" fill="${c}"/><circle cx="50" cy="64" r="18" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/><path d="M50 52l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" opacity=".75"/>`,
+ trofeu:c=>`<path d="M30 10h40v22a20 20 0 0 1-40 0z" fill="${c}"/><path d="M30 16H18c0 14 8 20 14 20M70 16h12c0 14-8 20-14 20" fill="none" stroke="${c}" stroke-width="5"/><rect x="45" y="52" width="10" height="16" fill="${c}"/><rect x="32" y="68" width="36" height="8" rx="2" fill="${c}"/><rect x="26" y="76" width="48" height="16" rx="3" fill="#2b2f34"/><rect x="36" y="81" width="28" height="5" rx="2" fill="#f2b632"/><path d="M36 12h6v26h-6z" fill="#fff" opacity=".3"/>`,
+ bebe:c=>`<rect x="18" y="30" width="64" height="58" rx="14" fill="${c}"/><circle cx="50" cy="56" r="16" fill="#fff" opacity=".85"/><circle cx="44" cy="54" r="2.5" fill="#2b2f34"/><circle cx="56" cy="54" r="2.5" fill="#2b2f34"/><path d="M44 62q6 5 12 0" stroke="#2b2f34" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M38 30q12-22 24 0" fill="none" stroke="${c}" stroke-width="5"/><path d="M26 80h48" stroke="#fff" stroke-width="3" opacity=".6"/>`,
+ casam:c=>`<rect x="14" y="78" width="72" height="10" rx="4" fill="#2b2f34"/><path d="M50 74C30 58 22 46 30 36s20-4 20 6c0-10 12-16 20-6s0 22-20 38z" fill="${c}"/><path d="M36 40q4-6 10-2" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="36" cy="22" r="8" fill="none" stroke="#f2b632" stroke-width="4"/><circle cx="48" cy="22" r="8" fill="none" stroke="#f2b632" stroke-width="4"/>`,
+ formatura:c=>`<path d="M50 20l40 16-40 16-40-16z" fill="${c}"/><path d="M28 44v18c0 8 44 8 44 0V44l-22 9z" fill="${c}" opacity=".85"/><path d="M84 38v24" stroke="#f2b632" stroke-width="3"/><circle cx="84" cy="64" r="4" fill="#f2b632"/><rect x="22" y="74" width="56" height="16" rx="4" fill="#ece9e2"/><path d="M30 82h40" stroke="#2b2f34" stroke-width="3" stroke-linecap="round"/>`,
+ proto:c=>`<path d="M50 14l30 17v34L50 82 20 65V31z" fill="${c}"/><path d="M50 48L80 31v34L50 82z" fill="#000" opacity=".18"/><path d="M50 48L20 31 50 14l30 17z" fill="#fff" opacity=".22"/><path d="M20 31l30 17 30-17M50 48v34" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none"/><path d="M12 88h76M12 84v8M88 84v8" stroke="var(--mute)" stroke-width="2"/>`
 };
 const itens=[
- {n:'Porta-papel-toalha',c:'Casa',s:'rolo',cor:'#d8c3a0',d:'Linhas em relevo que mostram as camadas da impressão. Base com peso, não tomba.',p:'R$ 89'},
- {n:'Vaso canelado',c:'Decoração',s:'vaso',cor:'#b9583a',d:'Para flores secas ou como peça decorativa. Vários tamanhos.',p:'R$ 59'},
- {n:'Organizador de mesa',c:'Casa',s:'org',cor:'#2b2f34',d:'Divisórias para canetas, clipes e celular. Dá para gravar seu nome.',p:'R$ 69'},
+ {n:'Vaso canelado',c:'Decoração',s:'vaso',cor:'#b9583a',d:'Para flores secas ou como peça decorativa, em vários tamanhos e cores.',p:'R$ 59'},
  {n:'Luminária em camadas',c:'Decoração',s:'lum',cor:'#ece9e2',d:'A luz atravessa as camadas e cria um desenho suave na parede.',p:'R$ 149'},
- {n:'Chaveiros com nome',c:'Presentes',s:'chave',cor:'#ff5a2e',d:'Lembranças para festas, eventos e brindes de empresa, em lotes.',p:'a partir de R$ 12'},
- {n:'Suporte de celular',c:'Presentes',s:'sup',cor:'#0f7c80',d:'Ângulo certo para videochamadas e receitas na cozinha.',p:'R$ 39'},
- {n:'Cachepô autoirrigável',c:'Decoração',s:'vasinho',cor:'#9bb09a',d:'Reservatório escondido mantém a terra úmida por mais tempo.',p:'R$ 49'},
- {n:'Peças sob medida',c:'Sob medida',s:'tec',cor:'#f2b632',d:'Engrenagens, encaixes, peças de reposição e protótipos a partir das suas medidas.',p:'sob consulta'}
+ {n:'Porta-papel-toalha',c:'Decoração',s:'rolo',cor:'#d8c3a0',d:'Linhas em relevo que mostram as camadas da impressão. Base com peso, não tomba.',p:'R$ 89'},
+ {n:'Lembrancinha de casamento',c:'Festas e eventos',s:'casam',cor:'#e9a3b5',d:'Corações, porta-alianças e topos de bolo com as iniciais e a data dos noivos.',p:'a partir de R$ 9'},
+ {n:'Lembrancinha de chá de bebê e nascimento',c:'Festas e eventos',s:'bebe',cor:'#7fb4dd',d:'Porta-retratos, chaveiros e enfeites com o nome do bebê, na paleta da festa.',p:'a partir de R$ 8'},
+ {n:'Lembrancinha de formatura',c:'Festas e eventos',s:'formatura',cor:'#2b2f34',d:'Capelos, placas e chaveiros com o curso, a turma e o ano.',p:'a partir de R$ 10'},
+ {n:'Brindes para empresas',c:'Brindes corporativos',s:'org',cor:'#0f7c80',d:'Organizadores, suportes e chaveiros com a sua logo, para clientes, eventos e equipes.',p:'a partir de R$ 12'},
+ {n:'Suporte de celular com logo',c:'Brindes corporativos',s:'sup',cor:'#ff5a2e',d:'Útil na mesa todo dia, com a marca da empresa sempre à vista.',p:'a partir de R$ 19'},
+ {n:'Medalhas',c:'Medalhas e troféus',s:'medal',cor:'#f2b632',d:'Para campeonatos, corridas e torneios escolares, com nome do evento e colocação.',p:'a partir de R$ 7'},
+ {n:'Troféus personalizados',c:'Medalhas e troféus',s:'trofeu',cor:'#f2b632',d:'Modelos exclusivos com placa gravada, do campeão ao destaque da temporada.',p:'a partir de R$ 45'},
+ {n:'Peças de reposição',c:'Peças e protótipos',s:'tec',cor:'#2b2f34',d:'Engrenagens, travas, botões e encaixes que não se acham mais para comprar.',p:'sob consulta'},
+ {n:'Protótipos para empresas',c:'Peças e protótipos',s:'proto',cor:'#0f7c80',d:'Teste forma, encaixe e tamanho do seu produto antes de produzir em série.',p:'sob consulta'}
 ];
+const publico=[
+ ['Decoração','Peças para casa, escritório e presentes','#b9583a'],
+ ['Festas e eventos','Casamento, chá de bebê, nascimento e formatura','#e9a3b5'],
+ ['Brindes corporativos','Lotes com a logo da sua empresa','#0f7c80'],
+ ['Medalhas e troféus','Campeonatos, corridas e torneios','#f2b632'],
+ ['Peças e protótipos','Reposição e desenvolvimento de produto','#ff5a2e']
+];
+document.getElementById('aud').innerHTML=publico.map(p=>`<a href="#pecas" data-c="${p[0]}" style="--k:${p[2]}"><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+document.getElementById('aud').addEventListener('click',e=>{const a=e.target.closest('a');if(a){cat=a.dataset.c;render()}});
 const cats=['Todas',...new Set(itens.map(i=>i.c))];
 let cat='Todas';
 const ch=document.getElementById('chips'),gr=document.getElementById('grid');
@@ -269,7 +305,7 @@ const v=id=>document.getElementById(id).value.trim();
 f.addEventListener('submit',e=>{
  e.preventDefault();
  if(!v('nome')){document.getElementById('nome').focus();return}
- const t=`Olá! Meu nome é ${v('nome')}${v('cidade')?' ('+v('cidade')+')':''}.\nGostaria de um orçamento:\n• Tipo: ${v('tipo')}\n• Quantidade: ${v('qtd')||1}\n• Cor: ${v('corsel')}\n• Material: ${v('mat')}${v('desc')?'\n• Detalhes: '+v('desc'):''}`;
+ const t=`Olá! Meu nome é ${v('nome')}${v('cidade')?' ('+v('cidade')+')':''}.\nGostaria de um orçamento:\n• Tipo: ${v('tipo')}${v('evento')?'\n• Empresa/evento: '+v('evento'):''}${v('data')?'\n• Data/prazo: '+v('data'):''}\n• Quantidade: ${v('qtd')||1}\n• Cor: ${v('corsel')}\n• Material: ${v('mat')}${v('desc')?'\n• Detalhes: '+v('desc'):''}`;
  msg.textContent=t;wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);out.classList.add('on');
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg.textContent);e.target.textContent='Copiado!'}catch(_){e.target.textContent='Selecione e copie'}});
