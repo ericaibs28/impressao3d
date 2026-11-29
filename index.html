@@ -121,7 +121,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <h1>Peças em 3D feitas com <span>carinho</span>, camada por camada.</h1>
     <p class="lead">Decoração, lembranças para casamentos, chás de bebê e formaturas, brindes para empresas, medalhas e troféus para campeonatos, peças de reposição e protótipos. Você escolhe o modelo, a cor e o tamanho — a gente cuida do resto.</p>
     <div class="cta"><a class="btn pri" href="#orcamento">Pedir orçamento</a><a class="btn sec" href="#pecas">Ver peças</a></div>
-    <div class="facts"><div><b>1 a 1.000</b>peças por pedido</div><div><b>12</b>cores de filamento</div><div><b>Brasil</b>envio para todo o país</div></div>
+    <div class="facts"><div><b>1 a 1.000</b>peças por pedido</div><div><b>Até 4</b>cores na mesma impressão</div><div><b>Brasil</b>envio para todo o país</div></div>
   </div>
   <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Impressora 3D depositando camadas coloridas de um vaso, com peças prontas ao lado">
     <defs>
@@ -163,7 +163,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div></section>
 
 <section class="band" id="pecas"><div class="wrap">
-  <div class="sechead"><div><h2>Peças que saem da impressora</h2><p class="lead" style="margin-top:10px">Todas podem ser feitas na cor que você quiser, com nome, data ou logo.</p></div>
+  <div class="sechead"><div><h2>Peças que saem da impressora</h2><p class="lead" style="margin-top:10px">Todas podem ser feitas nas cores que você quiser — até 4 na mesma impressão —, com nome, data ou logo.</p></div>
   <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div></div>
   <div class="grid" id="grid"></div>
   <p class="note">Catálogo e preços de exemplo — substitua pelos seus produtos e valores.</p>
@@ -173,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="pv"><svg id="pvsvg" viewBox="0 0 400 320" role="img" aria-label="Prévia da peça na cor escolhida" style="width:100%;height:auto"></svg></div>
   <div>
     <h2>Do seu jeito: cor, material e tamanho</h2>
-    <p class="lead" style="margin-top:12px">Toque numa cor para ver a prévia. Também imprimimos em duas cores, com nome, logo ou frase gravados em relevo.</p>
+    <p class="lead" style="margin-top:12px">Toque numa cor para ver a prévia. A impressora trabalha com até 4 cores ao mesmo tempo na mesma peça, com nome, logo ou frase gravados em relevo. Precisa de mais cores? Também dá: avaliamos o projeto e combinamos a melhor forma de fazer.</p>
     <div class="swatches" id="sw" role="group" aria-label="Cores de filamento"></div>
     <p>Cor escolhida: <span class="cname" id="cname"></span></p>
     <table class="stack"><thead><tr><th>Material</th><th>Ideal para</th><th>Características</th></tr></thead><tbody>
@@ -201,7 +201,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <label>Data do evento ou prazo<input id="data" placeholder="Ex.: 15/03, ou sem pressa"></label>
     <label>Nome da empresa ou evento<input id="evento" placeholder="Opcional"></label>
     <label>Quantidade<input id="qtd" type="number" min="1" value="1" inputmode="numeric"></label>
-    <label>Cor preferida<select id="corsel"></select></label>
+    <label>Cor principal<select id="corsel"></select></label>
+    <label>Quantas cores na peça<select id="ncores"><option>1 cor</option><option>2 cores</option><option>3 cores</option><option>4 cores</option><option>Mais de 4 cores</option><option>Ainda não sei</option></select></label>
     <label>Material<select id="mat"><option>Tanto faz, me indiquem</option><option>PLA</option><option>PETG</option></select></label>
     <label class="full">Descreva o que precisa (medidas, uso, referência)<textarea id="desc" placeholder="Ex.: suporte para 3 controles de TV, cor grafite, cerca de 20 cm de largura"></textarea></label>
     <div class="full cta"><button class="btn pri" type="submit">Montar mensagem</button></div>
@@ -218,6 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <details><summary>Dá para fazer em grande quantidade?</summary><p>Sim, fazemos lotes para brindes corporativos, lembrancinhas de festas, medalhas de campeonatos e lojas. Quanto maior a quantidade, menor o valor por unidade.</p></details>
     <details><summary>Com quanta antecedência devo pedir lembrancinhas ou medalhas?</summary><p>Para casamentos, chás de bebê, formaturas e campeonatos, o ideal é pedir com algumas semanas de antecedência, principalmente em lotes grandes. Informe a data do evento no orçamento que planejamos a produção.</p></details>
     <details><summary>Vocês fazem protótipos para empresas?</summary><p>Sim. Imprimimos protótipos para testar forma, encaixe e tamanho antes da produção em série, a partir do seu arquivo 3D ou de desenhos e medidas. Ajustamos e reimprimimos quantas versões forem necessárias.</p></details>
+    <details><summary>Quantas cores dá para ter na mesma peça?</summary><p>Nossa impressora faz até 4 cores simultâneas na mesma impressão — ideal para logos, nomes e lembrancinhas coloridas. Peças com mais cores também são possíveis: avaliamos o projeto e a viabilidade e indicamos o melhor caminho, como imprimir partes separadas e montar.</p></details>
     <details><summary>Dá para colocar logo, nome ou data?</summary><p>Sim. Gravamos em relevo nomes, datas, frases e logomarcas — ideal para brindes de empresa, lembrancinhas e medalhas.</p></details>
     <details><summary>Como é feito o envio?</summary><p>Enviamos para todo o Brasil pelos Correios ou transportadora, com rastreio. Na região, também dá para combinar retirada.</p></details>
   </div>
@@ -306,7 +308,7 @@ const v=id=>document.getElementById(id).value.trim();
 f.addEventListener('submit',e=>{
  e.preventDefault();
  if(!v('nome')){document.getElementById('nome').focus();return}
- const t=`Olá! Meu nome é ${v('nome')}${v('cidade')?' ('+v('cidade')+')':''}.\nGostaria de um orçamento:\n• Tipo: ${v('tipo')}${v('evento')?'\n• Empresa/evento: '+v('evento'):''}${v('data')?'\n• Data/prazo: '+v('data'):''}\n• Quantidade: ${v('qtd')||1}\n• Cor: ${v('corsel')}\n• Material: ${v('mat')}${v('desc')?'\n• Detalhes: '+v('desc'):''}`;
+ const t=`Olá! Meu nome é ${v('nome')}${v('cidade')?' ('+v('cidade')+')':''}.\nGostaria de um orçamento:\n• Tipo: ${v('tipo')}${v('evento')?'\n• Empresa/evento: '+v('evento'):''}${v('data')?'\n• Data/prazo: '+v('data'):''}\n• Quantidade: ${v('qtd')||1}\n• Cor principal: ${v('corsel')}\n• Número de cores: ${v('ncores')}\n• Material: ${v('mat')}${v('desc')?'\n• Detalhes: '+v('desc'):''}`;
  msg.textContent=t;wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);out.classList.add('on');
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg.textContent);e.target.textContent='Copiado!'}catch(_){e.target.textContent='Selecione e copie'}});
