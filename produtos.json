@@ -1,0 +1,225 @@
+{
+ "atualizado": "2026-12-06",
+ "produtos": [
+  {
+   "id": "p001",
+   "nome": "Vaso canelado",
+   "categoria": "Decoração",
+   "descricao": "Para flores secas ou como peça decorativa, em vários tamanhos e cores.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "vaso",
+   "cor": "#d4602f",
+   "ativo": true
+  },
+  {
+   "id": "p002",
+   "nome": "Luminária em camadas",
+   "categoria": "Decoração",
+   "descricao": "A luz atravessa as camadas e cria um desenho suave na parede.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "lum",
+   "cor": "#f5f5f2",
+   "ativo": true
+  },
+  {
+   "id": "p003",
+   "nome": "Porta-papel-toalha",
+   "categoria": "Cozinha e confeitaria",
+   "descricao": "Linhas em relevo, base firme e a cor que combina com a sua cozinha.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "rolo",
+   "cor": "#d9c4a3",
+   "ativo": true
+  },
+  {
+   "id": "p004",
+   "nome": "Topo de bolo personalizado",
+   "categoria": "Cozinha e confeitaria",
+   "descricao": "Com nome, idade ou frase, nas cores da festa.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "topo",
+   "cor": "#e59ab0",
+   "ativo": true
+  },
+  {
+   "id": "p005",
+   "nome": "Cortadores de biscoito",
+   "categoria": "Cozinha e confeitaria",
+   "descricao": "Formatos exclusivos para confeiteiras, inclusive com o seu logo.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "cortador",
+   "cor": "#2f6fb5",
+   "ativo": true
+  },
+  {
+   "id": "p006",
+   "nome": "Enfeites de Natal",
+   "categoria": "Datas especiais",
+   "descricao": "Árvores, estrelas e bolas personalizadas com o nome da família.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "natal",
+   "cor": "#3a8a5c",
+   "ativo": true
+  },
+  {
+   "id": "p007",
+   "nome": "Presentes para datas especiais",
+   "categoria": "Datas especiais",
+   "descricao": "Dia das Mães, Dia dos Namorados, Páscoa e outras datas que merecem carinho.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "coracao",
+   "cor": "#c8302b",
+   "ativo": true
+  },
+  {
+   "id": "p008",
+   "nome": "Lembrancinhas de aniversário",
+   "categoria": "Aniversários e lembrancinhas",
+   "descricao": "No tema da festa, com o nome do aniversariante.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "chave",
+   "cor": "#f0b23a",
+   "ativo": true
+  },
+  {
+   "id": "p009",
+   "nome": "Lembrancinhas de casamento",
+   "categoria": "Aniversários e lembrancinhas",
+   "descricao": "Corações e porta-alianças com as iniciais e a data dos noivos.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "casam",
+   "cor": "#e3b9a0",
+   "ativo": true
+  },
+  {
+   "id": "p010",
+   "nome": "Chá de bebê e nascimento",
+   "categoria": "Aniversários e lembrancinhas",
+   "descricao": "Enfeites e mimos com o nome do bebê, na paleta da festa.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "bebe",
+   "cor": "#a99ad6",
+   "ativo": true
+  },
+  {
+   "id": "p011",
+   "nome": "Lembrancinhas de formatura",
+   "categoria": "Aniversários e lembrancinhas",
+   "descricao": "Capelos, placas e chaveiros com o curso, a turma e o ano.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "formatura",
+   "cor": "#1b1b1b",
+   "ativo": true
+  },
+  {
+   "id": "p012",
+   "nome": "Brindes com logo",
+   "categoria": "Brindes corporativos",
+   "descricao": "Organizadores e chaveiros com a sua marca, para clientes, eventos e equipes.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "org",
+   "cor": "#1f6470",
+   "ativo": true
+  },
+  {
+   "id": "p013",
+   "nome": "Suporte de celular com logo",
+   "categoria": "Brindes corporativos",
+   "descricao": "Útil na mesa todo dia, com a marca da empresa sempre à vista.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "sup",
+   "cor": "#e8762c",
+   "ativo": true
+  },
+  {
+   "id": "p014",
+   "nome": "Medalhas",
+   "categoria": "Medalhas e troféus",
+   "descricao": "Para campeonatos, corridas e torneios, com nome do evento e colocação.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "medal",
+   "cor": "#c9a24a",
+   "ativo": true
+  },
+  {
+   "id": "p015",
+   "nome": "Troféus personalizados",
+   "categoria": "Medalhas e troféus",
+   "descricao": "Modelos exclusivos com placa gravada, do campeão ao destaque da temporada.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "trofeu",
+   "cor": "#c9a24a",
+   "ativo": true
+  },
+  {
+   "id": "p016",
+   "nome": "Peças de reposição",
+   "categoria": "Peças e protótipos",
+   "descricao": "Engrenagens, travas, botões e encaixes que não se acham mais para comprar.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "tec",
+   "cor": "#1b1b1b",
+   "ativo": true
+  },
+  {
+   "id": "p017",
+   "nome": "Protótipos para empresas",
+   "categoria": "Peças e protótipos",
+   "descricao": "Teste forma, encaixe e tamanho antes de produzir em série. Com nota fiscal.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "proto",
+   "cor": "#2f6fb5",
+   "ativo": true
+  },
+  {
+   "id": "p018",
+   "nome": "Chaveiros com nome",
+   "categoria": "Produtos personalizados",
+   "descricao": "Com nome, frase ou logo, em até 4 cores.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "chave",
+   "cor": "#e8762c",
+   "ativo": true
+  },
+  {
+   "id": "p019",
+   "nome": "Placas e letreiros",
+   "categoria": "Produtos personalizados",
+   "descricao": "Nome do bebê, porta de quarto, ateliê ou loja.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "placa",
+   "cor": "#3a8a5c",
+   "ativo": true
+  },
+  {
+   "id": "p020",
+   "nome": "Cachepô personalizado",
+   "categoria": "Produtos personalizados",
+   "descricao": "Com nome ou frase em relevo para presentear.",
+   "preco": null,
+   "imagem": "",
+   "ilustracao": "vasinho",
+   "cor": "#e3b9a0",
+   "ativo": true
+  }
+ ]
+}
