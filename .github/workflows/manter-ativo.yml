@@ -1,0 +1,92 @@
+# Rotina "Manter ativo" — Ateliê Ágape 3D Criativo
+#
+# Todo dia:
+#  1. Faz uma consulta ao Supabase (o plano gratuito pausa projetos sem uso por 7 dias).
+#  2. Confere se o site (GitHub Pages) está no ar.
+#  3. Se o repositório estiver há mais de 45 dias sem commits, faz um commit pequeno
+#     no arquivo .github/ultimo-ping.txt. O GitHub desliga rotinas agendadas de
+#     repositórios sem atividade por 60 dias; esse commit evita isso.
+#
+# Se algo falhar, o GitHub manda um e-mail para o dono do repositório.
+#
+# Configuração (uma vez): Settings > Secrets and variables > Actions > New repository secret
+#   SUPABASE_URL       ex.: https://abcdefgh.supabase.co
+#   SUPABASE_ANON_KEY  a chave "anon public" (a mesma do config.js)
+# Para rodar na hora: aba Actions > Manter ativo > Run workflow.
+
+name: Manter ativo
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todo dia às 08:17 (horário de Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manter-ativo
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Consultar o Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Faltam os secrets SUPABASE_URL e SUPABASE_ANON_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          URL="${SUPABASE_URL%/}/rest/v1/categorias?select=id&limit=1"
+          for tentativa in 1 2 3; do
+            CODE=$(curl -s -o resposta.json -w "%{http_code}" --max-time 30 \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              "$URL") || true
+            echo "Tentativa $tentativa: HTTP $CODE"
+            if [ "$CODE" = "200" ]; then
+              echo "Supabase ativo: $(cat resposta.json)"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::O Supabase não respondeu (HTTP $CODE). Se o projeto foi pausado, entre em supabase.com e clique em Restore."
+          exit 1
+
+      - name: Conferir se o site está no ar
+        run: |
+          SITE="${{ vars.SITE_URL }}"
+          if [ -z "$SITE" ]; then SITE="https://www.atelieagape.com.br"; fi
+          CODE=$(curl -s -L -o /dev/null -w "%{http_code}" --max-time 30 "$SITE") || true
+          echo "Site $SITE: HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::warning::O site $SITE respondeu HTTP $CODE."
+          fi
+
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Commit de atividade (só se o repositório estiver parado há 45 dias)
+        run: |
+          ULTIMO=$(git log -1 --format=%ct)
+          AGORA=$(date +%s)
+          DIAS=$(( (AGORA - ULTIMO) / 86400 ))
+          echo "Último commit há $DIAS dia(s)."
+          if [ "$DIAS" -lt 45 ]; then
+            echo "Repositório ativo, nada a fazer."
+            exit 0
+          fi
+          mkdir -p .github
+          date -u +"Último ping: %Y-%m-%d %H:%M UTC" > .github/ultimo-ping.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/ultimo-ping.txt
+          git commit -m "Manter ativo: ping automático"
+          git push
