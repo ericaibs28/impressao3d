@@ -149,6 +149,8 @@ details p{color:var(--mute);margin-top:10px;max-width:70ch}
 .empty{color:var(--mute);padding:24px 0}
 .panel footer{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
 .panel footer textarea{background:var(--card);color:var(--ink);border-color:var(--line);min-height:70px}
+.frete{margin:0;padding:8px 12px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px}
+.frete[hidden]{display:none}
 .panel footer small{color:var(--mute);font-size:13px}
 .wafab{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .wafab:hover{transform:scale(1.06)}
@@ -177,7 +179,7 @@ footer.site a{color:#fff}
     <h1>Peças em 3D feitas com <span>amor</span>, peça por peça.</h1>
     <p class="lead">Decoração, cozinha e confeitaria, datas especiais, aniversários e lembrancinhas, brindes para empresas, medalhas e troféus, peças de reposição e protótipos — tudo personalizado do seu jeito, com nome, data ou logo.</p>
     <div class="cta"><a class="btn pri" href="#pecas">Ver peças</a><a class="btn sec" href="#orcamento">Pedir orçamento</a></div>
-    <div class="facts"><div><b>Até 4 cores</b>na mesma impressão</div><div><b>Varejo e atacado</b>de 1 peça a grandes lotes</div><div><b>Todo o Brasil</b>enviamos para você</div></div>
+    <div class="facts"><div><b>Peças Coloridas</b>na mesma Impressão</div><div><b>Varejo e atacado</b>de 1 peça a grandes lotes</div><div><b>Todo o Brasil</b>enviamos para você</div></div>
   </div>
   <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Impressora 3D depositando camadas coloridas de um vaso, com o selo do Ateliê Ágape">
     <defs>
@@ -269,8 +271,8 @@ footer.site a{color:#fff}
 
 <section class="band dark" id="orcamento"><div class="wrap contact">
   <div>
-    <h2>Peça seu orçamento</h2>
-    <p class="lead" style="margin-top:12px">Preencha e envie direto pelo WhatsApp. Respondemos com valor, prazo e forma de envio.</p>
+    <h2>Orçamento de Itens Personalizados</h2>
+    <p class="lead" style="margin-top:12px">Não encontrou na vitrine a peça que procura? Descreva aqui o que você imagina — medidas, cores, nome, data ou logo — e envie direto pelo WhatsApp. Avaliamos o projeto e respondemos com valor, prazo e forma de envio.</p>
     <div class="clist">
       <div><span>WhatsApp</span><a href="https://wa.me/5511998086376">(11) 99808-6376</a></div>
       <div><span>E-mail</span><a href="mailto:ericaibs28@gmail.com">ericaibs28@gmail.com</a></div>
@@ -325,8 +327,9 @@ footer.site a{color:#fff}
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label>Seu nome *<input id="cnome" autocomplete="name"></label><label>Seu WhatsApp *<input id="ctel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label></div>
       <label>Observações (cores, nomes, datas)<textarea id="cobs" placeholder="Ex.: medalhas com o nome do campeonato e a data 20/04"></textarea></label>
       <b id="ctotal"></b>
+      <p class="frete" id="cfrete" hidden>Frete a combinar com o vendedor</p>
       <button class="btn pri" id="sendCart" type="button">Enviar pedido pelo WhatsApp</button>
-      <small>Seus dados são usados só para responder ao seu pedido. Respondemos com valor, prazo e frete. Pagamento por Pix ou depósito, com sinal para iniciar a produção.</small>
+      <small>Seus dados são usados só para responder ao seu pedido. Respondemos com valor e prazo; o frete é combinado com o vendedor. Pagamento por Pix ou depósito, com sinal para iniciar a produção.</small>
     </footer>
   </div>
 </div>
@@ -389,12 +392,13 @@ function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);t
 const cartTotal=()=>cart.reduce((a,l)=>a+(typeof l.p==='number'?l.p*l.q:0),0);
 function cartText(num){
  const obs=document.getElementById('cobs').value.trim(),nm=document.getElementById('cnome').value.trim();
- return `Olá! ${nm?'Sou '+nm+'. ':''}Gostaria de um orçamento destas peças do Ateliê Ágape${num?' (pedido nº '+num+')':''}:\n`+cart.map(l=>`• ${l.q}x ${l.n}${typeof l.p==='number'?' ('+fmt(l.p)+' cada)':' (sob consulta)'}`).join('\n')+(cartTotal()?`\n\nTotal estimado dos itens com preço: ${fmt(cartTotal())} + frete`:'')+(obs?'\n\nObservações: '+obs:'');
+ return `Olá! ${nm?'Sou '+nm+'. ':''}Gostaria de um orçamento destas peças do Ateliê Ágape${num?' (pedido nº '+num+')':''}:\n`+cart.map(l=>`• ${l.q}x ${l.n}${typeof l.p==='number'?' ('+fmt(l.p)+' cada)':' (sob consulta)'}`).join('\n')+(cartTotal()?`\n\nTotal estimado dos itens com preço: ${fmt(cartTotal())}`:'')+'\nFrete a combinar com o vendedor.'+(obs?'\n\nObservações: '+obs:'');
 }
 function drawCart(){
  const n=cart.reduce((a,l)=>a+l.q,0);ccount.textContent=n;
  lines.innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><div><b>${esc(l.n)}</b><br><small style="color:var(--mute)">${typeof l.p==='number'?fmt(l.p)+' cada':'Sob consulta'}</small></div><div class="qty"><button type="button" data-d="-1" data-i="${i}" aria-label="Diminuir">−</button><input type="number" min="1" value="${l.q}" data-i="${i}" aria-label="Quantidade de ${esc(l.n)}"><button type="button" data-d="1" data-i="${i}" aria-label="Aumentar">+</button></div><button class="rm" type="button" data-rm="${i}">Remover</button></div>`).join(''):'<p class="empty">Seu pedido está vazio. Escolha peças no catálogo e toque em “Adicionar ao pedido”.</p>';
- document.getElementById('ctotal').textContent=cartTotal()?'Total estimado: '+fmt(cartTotal())+' + frete'+(cart.some(l=>typeof l.p!=='number')?' (itens sob consulta à parte)':''):'';
+ document.getElementById('ctotal').textContent=cartTotal()?'Total estimado: '+fmt(cartTotal())+(cart.some(l=>typeof l.p!=='number')?' (itens sob consulta à parte)':''):'';
+ document.getElementById('cfrete').hidden=!cart.length;
  save();
 }
 function add(p){const l=cart.find(x=>x.id===p.id);if(l){l.q++;l.p=p.preco}else cart.push({id:p.id,n:p.nome,p:p.preco,q:1});drawCart();say('Adicionado ao pedido: '+p.nome)}
