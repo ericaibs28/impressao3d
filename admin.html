@@ -129,7 +129,7 @@ tr.det td{background:var(--soft);padding:16px}
     <button class="tab" role="tab" aria-selected="false" data-p="p-form">Novo produto</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-import">Importar Excel</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-cats">Categorias</button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p-topo">Imagem do topo</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p-topo">Geral</button>
     <button class="tab" role="tab" aria-selected="false" data-p="p-admins">Admins</button>
   </div>
   <div class="who"><span id="whoami"></span><a class="btn sm ghost" href="manual-area-do-atelie.pdf" target="_blank" rel="noopener" title="Abrir o manual da área do ateliê em PDF">Manual</a><button class="btn sm ghost" type="button" id="logout">Sair</button></div>
@@ -232,8 +232,22 @@ tr.det td{background:var(--soft);padding:16px}
 
   <!-- IMAGEM DO TOPO -->
   <section class="panel" id="p-topo">
-    <h2>Imagem do topo do site</h2>
-    <p class="lead">É a imagem grande que aparece ao lado do título, logo na abertura do site. A troca vale na hora para todos os visitantes.</p>
+    <h2>Geral</h2>
+    <p class="lead">Configurações gerais do site. As mudanças valem na hora para todos os visitantes.</p>
+
+    <h3 style="margin:8px 0 12px">WhatsApp do ateliê</h3>
+    <div class="card" style="margin-bottom:28px">
+      <p class="hint" style="margin-bottom:14px">Número que recebe os pedidos e orçamentos. Aparece no botão verde flutuante, nos contatos, no rodapé e em todas as mensagens enviadas pelo site.</p>
+      <form class="bar" id="wf" novalidate style="margin:0">
+        <label class="grow">Número com DDD<input id="wn" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 90000-0000"></label>
+        <button class="btn pri" type="submit" id="wsave">Salvar número</button>
+        <a class="btn wa" id="wtest" href="#" target="_blank" rel="noopener">Testar no WhatsApp</a>
+      </form>
+      <p class="hint" id="wcur" style="margin-top:10px"></p>
+    </div>
+
+    <h3 style="margin:8px 0 12px">Imagem do topo do site</h3>
+    <p class="hint" style="margin-bottom:12px">É a imagem grande que aparece ao lado do título, logo na abertura do site.</p>
     <div class="form">
       <div class="card">
         <h3 style="margin-bottom:12px">Imagem atual no site</h3>
@@ -345,7 +359,7 @@ async function loadCats(){cats=await fetchAll('categorias','*',[['ordem',true],[
 async function loadProdutos(){produtos=await fetchAll('produtos','*',[['ordem',true],['nome',true]])}
 async function loadPedidos(){const {data,error}=await SB.from('pedidos').select('*, pedido_itens(*)').order('criado_em',{ascending:false}).limit(1000);if(error)throw error;pedidos=data}
 async function loadAdmins(){const {data,error}=await SB.from('admins').select('*').order('criado_em');if(error)throw error;admins=data}
-async function loadAll(){loadTopo().catch(()=>{});try{await Promise.all([loadCats(),loadProdutos(),loadPedidos(),loadAdmins()])}catch(e){say(errMsg(e))}renderCatsSelects();renderPedidos();renderRows();renderCats();renderAdmins()}
+async function loadAll(){loadTopo().catch(()=>{});loadWA().catch(()=>{});try{await Promise.all([loadCats(),loadProdutos(),loadPedidos(),loadAdmins()])}catch(e){say(errMsg(e))}renderCatsSelects();renderPedidos();renderRows();renderCats();renderAdmins()}
 
 /* ---------- pedidos ---------- */
 const ST=[['novo','Novo','#d4602f'],['em_orcamento','Em orçamento','#e8a94a'],['aguardando_sinal','Aguardando sinal','#c9a24a'],['em_producao','Em produção','#1f6470'],['enviado','Enviado','#5b6b3c'],['concluido','Concluído','#2f7a46'],['cancelado','Cancelado','#8a817a']];
@@ -555,11 +569,33 @@ $('arows').addEventListener('click',async e=>{const b=e.target.closest('[data-ar
  if(!(await ask(`Remover ${a.email}?`,'Essa pessoa perde o acesso à área do ateliê.')))return;
  const {error}=await SB.rpc('remover_admin',{p_user:a.user_id});if(error)return say(errMsg(error));admins=admins.filter(x=>x!==a);renderAdmins();say('Admin removido')});
 
+/* ---------- geral: WhatsApp ---------- */
+const fmtWA=n=>{const d=digits(n).replace(/^55/,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:String(n||'')};
+let waAtual='';
+async function loadWA(){
+ const {data,error}=await SB.from('configuracoes').select('valor,atualizado_em').eq('chave','whatsapp').maybeSingle();
+ if(error){$('wcur').textContent=/configuracoes/.test(error.message)?'Falta rodar o script configuracoes.sql no Supabase.':errMsg(error);return}
+ waAtual=(data&&data.valor)||'';
+ $('wn').value=waAtual?fmtWA(waAtual):'';
+ $('wcur').textContent=waAtual?`Número atual no site: ${fmtWA(waAtual)} · atualizado em ${dt(data.atualizado_em)}.`:'O site está usando o número padrão do código: (11) 91229-0667.';
+ $('wtest').href=waAtual?'https://wa.me/'+waAtual:'https://wa.me/5511912290667';
+}
+$('wn').addEventListener('input',e=>{const d=digits(e.target.value).replace(/^55(?=\d{10,11}$)/,'').slice(0,11);e.target.value=d.length>2?`(${d.slice(0,2)}) ${d.length>10?d.slice(2,7)+'-'+d.slice(7):d.slice(2,6)+(d.length>6?'-'+d.slice(6):'')}`:d;if(d.length>=10)$('wtest').href='https://wa.me/55'+d});
+$('wf').addEventListener('submit',async e=>{
+ e.preventDefault();const d=digits($('wn').value).replace(/^55(?=\d{10,11}$)/,'');
+ if(d.length<10||d.length>11){say('Digite o número com DDD, ex.: (11) 91229-0667');$('wn').focus();return}
+ const novo='55'+d;if(novo===waAtual){say('Esse já é o número atual');return}
+ if(!(await ask(`Trocar o WhatsApp do site para ${fmtWA(novo)}?`,'Os novos pedidos e mensagens do site passam a ir para este número na hora.')))return;
+ const b=$('wsave');b.disabled=true;
+ const {error}=await SB.from('configuracoes').upsert({chave:'whatsapp',valor:novo});b.disabled=false;
+ if(error)return say(errMsg(error));await loadWA();say('WhatsApp atualizado no site');
+});
+
 /* ---------- imagem do topo ---------- */
 let topoAtual='',topoFile=null;
 async function loadTopo(){
  const {data,error}=await SB.from('configuracoes').select('valor,atualizado_em').eq('chave','imagem_topo').maybeSingle();
- if(error){$('tcurTxt').textContent=/configuracoes/.test(error.message)?'Falta rodar o script imagem-topo.sql no Supabase.':errMsg(error);$('tcurTxt').hidden=false;$('tcur').hidden=true;return}
+ if(error){$('tcurTxt').textContent=/configuracoes/.test(error.message)?'Falta rodar o script configuracoes.sql no Supabase.':errMsg(error);$('tcurTxt').hidden=false;$('tcur').hidden=true;return}
  topoAtual=(data&&data.valor)||'';
  if(topoAtual){$('tcur').src=topoAtual;$('tcur').hidden=false;$('tcurTxt').hidden=true;$('tinfo').textContent='Atualizada em '+dt(data.atualizado_em)+'.'}
  else{$('tcur').hidden=true;$('tcurTxt').hidden=false;$('tcurTxt').textContent='O site está usando a imagem padrão (a impressora 3D).';$('tinfo').textContent=''}
